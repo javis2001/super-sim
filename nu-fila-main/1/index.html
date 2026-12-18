@@ -354,59 +354,6 @@ if (!isMobile() && !isset($_GET['bypass'])) {
 
     <!-- Scripts originais -->
 <script src="js/bootstrap.bundle.min.js"></script>
-<script type="text/javascript">
-  // Enhanced mobile experience
-  document.addEventListener('DOMContentLoaded', function() {
-    const ctaButton = document.getElementById('ctaButton');
-
-    // Add loading state on click
-    ctaButton.addEventListener('click', function(e) {
-      // Add loading state
-      this.classList.add('loading');
-      this.innerHTML = `
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 1s linear infinite;">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 6v6l4 2"/>
-        </svg>
-        <span>Redirecionando...</span>
-      `;
-
-      // Small delay for better UX
-      setTimeout(() => {
-        window.location.href = '../3';
-      }, 800);
-    });
-  });
-
-  // Redirecionamento automático para desktop
-  if (window.innerWidth >= 1024) {  // Verifica se é desktop
-    window.location.href = "https://atendimentoonline.store/blog/";  // Redireciona pro blog
-  }
-
-  // Bloquear o clique direito do mouse
-  document.addEventListener('contextmenu', function(e) {
-    e.preventDefault();  // Desabilita o menu de clique direito
-  });
-
-  // Bloquear Ctrl + C e Ctrl + V
-  document.addEventListener('keydown', function(e) {
-    if (e.ctrlKey && (e.key === 'c' || e.key === 'v')) {
-      e.preventDefault();  // Bloqueia Ctrl+C e Ctrl+V
-    }
-  });
-
-  // Desabilitar a seleção de texto
-  document.body.style.userSelect = "none";  // Desabilita a seleção de texto
-
-  // Spin animation for loading
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-  `;
-  document.head.appendChild(style);
 </script>
 
 <!-- Proteção contra scraping com meta tag -->
